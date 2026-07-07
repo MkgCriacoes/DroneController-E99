@@ -30,7 +30,7 @@ rtsp_cli = RTSP_Client()
 
 def f_heartbeat():
     while is_running:
-        udp_cli.send(bytearray([0x1, 0x1]))
+        udp_cli.send(constantes.CMD.HEARTBEAT)
         
         res, addr = udp_cli.recvfrom(4096)
         utils.print_thread (f"{addr} - {res.hex(' ')}")
@@ -59,10 +59,11 @@ while is_running:
             is_running = False
             break
         elif i == "cam1":
-            udp_cli.send(bytearray([0x06, 0xA1]))
+            udp_cli.send(constantes.CMD.CAMERA.PRICIPAL)
+            time.sleep(0.2)
             rtsp_cli.send_start_command()
         elif i == "cam2":
-            udp_cli.send(bytearray([0x06, 0x02]))
+            udp_cli.send(constantes.CMD.CAMERA.BOTTOM)
             time.sleep(0.2)
             rtsp_cli.send_start_command()
             # video_thread()
@@ -74,7 +75,7 @@ while is_running:
                 rtsp_cli.send_start_command()
                 time.sleep(10)
         elif i == "con":
-            udp_cli.send(bytearray([0x03, 0x66, 0x80, 0x80, 0x80, 0x80, 0x0, 0x0, 0x99]))
+            udp_cli.send(constantes.CMD.CTRL)
         elif i == "subir":
             for a in range (0, 6):
                 b = bytearray([0x03, 0x66, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x99])
@@ -121,7 +122,7 @@ while is_running:
                 udp_cli.send(b)
                 time.sleep(2)
         elif i == "t6":
-            b = bytearray([0x03, 0x66, 0x80, 0x80, 0x80, 0x80, 0x00, 0x00, 0x99])
+            b = constantes.CMD.CTRL
             for b2 in [0x80,0xA0,0xC0,0xE0]:
                 for b3 in [0x80,0xA0,0xC0,0xE0]:
                     for b4 in [0x80,0xA0,0xC0,0xE0]:
@@ -140,7 +141,9 @@ while is_running:
                             time.sleep(0.5)
 
         elif i == "d":
-            b = bytearray([0x03, 0x66, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x99])
+            b= constantes.CMD.CTRL
+            for a in range(2, 5):
+                b[a] = 0x0
             udp_cli.send(b)
         else:
             try:

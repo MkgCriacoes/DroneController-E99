@@ -1,5 +1,6 @@
 class CMD:
     class CAMERA:
+        PRICIPAL = bytearray([0x06, 0x01]) # TODO: Não funciona
         BOTTOM = bytearray([0x06, 0x02])
 
     HEARTBEAT = bytearray([0x01, 0x01])
