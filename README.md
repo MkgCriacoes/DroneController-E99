@@ -37,6 +37,7 @@
 * Implementar os botões (flip, modo "sem cabeça", alternar velocidade)
 * Controle por gestos
 * Adaptar para aplicativo
+* Fazer descer com a alavanca totalmente para baixo (0%) para desligar as hélices completamente ao aterrisar (estou usando em 25% - 0x40, pois se usar menos que isso o drone desse rodando)
 * Desligar as luzes (se possivel)
 * Consultar bateria (se possivel)
 

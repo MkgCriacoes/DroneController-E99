@@ -1,7 +1,6 @@
 import time
 import datetime
 import threading
-import random
 
 from clients import UDP_Client
 import constantes
@@ -25,6 +24,9 @@ def f_conn_drone():
         if last_heartbeat < datetime.datetime.now() - datetime.timedelta(seconds=1):
             udp_cli.send(constantes.CMD.HEARTBEAT)
             last_heartbeat = datetime.datetime.now()
+        
+        cmd_ctrl[8] = sum(cmd_ctrl[2:5])//4
+
         udp_cli.send(cmd_ctrl)
         utils.print_thread(f"Enviado: {cmd_ctrl.hex(' ')}")
         
@@ -33,7 +35,7 @@ def f_conn_drone():
 
         time.sleep(0.02)
 
-thread_drone = threading.Thread(target=f_conn_drone, name="Thread_Drone")
+thread_drone = threading.Thread(target=f_conn_drone, name="Thread_Drone", daemon=True)
 thread_drone.start()
 
 # x = 0
@@ -92,5 +94,5 @@ while is_running:
         cmd_ctrl[2] = roll
         cmd_ctrl[3] = pitch
         cmd_ctrl[4] = throttle
-        cmd_ctrl[5] = (roll ^ pitch ^ throttle)
+        cmd_ctrl[5] = (roll ^ pitch ^ throttle) + (yaw - 0x80)
 udp_cli.close()
