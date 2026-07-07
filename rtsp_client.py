@@ -24,13 +24,13 @@ class RTSP_Client ():
         return res
 
     def send_method (self, method: str, req: list=[]):
-        req = [f"{method.upper()} {constantes.DRONE_VIDEO_PATH} RTSP/1.0"] + req
+        req = [f"{method.upper()} {constantes.DRONE.VIDEO_PATH} RTSP/1.0"] + req
         return self.send(req)
     
     def setup (self):
         req = [
-            f"SETUP {constantes.DRONE_VIDEO_PATH}/track0 RTSP/1.0",
-            f"Transport: RTP/AVP/UDP;unicast;client_port={constantes.PORT}-{constantes.RTSP_PORT};"
+            f"SETUP {constantes.DRONE.VIDEO_PATH}/track0 RTSP/1.0",
+            f"Transport: RTP/AVP/UDP;unicast;client_port={constantes.PORT.UDP}-{constantes.PORT.RTSP};"
         ]
         return self.send(req)
     
@@ -39,8 +39,8 @@ class RTSP_Client ():
             self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             # self.sock.settimeout(10)
             self.sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-            self.sock.bind(("192.168.1.100", constantes.RTSP_PORT))
-            self.sock.connect(constantes.DRONE_RTSP_ADDRESS)
+            self.sock.bind(("192.168.1.100", constantes.PORT.RTSP))
+            self.sock.connect(constantes.DRONE.RTSP.ADDRESS)
             self.is_connected = True
     
     def close(self):
