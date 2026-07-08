@@ -4,6 +4,9 @@
 * Desenvolvido com o Python 3.14 por Markus Luan
 * Na data deste commit (07/06/2026), faz apenas 4 dias que estou nessa investigação.
 
+Vídeo explicando melhor como foi o processo....
+[![Assistir no Youtube](https://img.youtube.com/vi/UTslS2dVgk4/0.jpg)](https://youtu.be/UTslS2dVgk4 "Fiz engenharia reversa no Drone DLI E99 #dev")
+
 #### Descobertas
 * O drone possuí uma porta UDP 7099 para comunicação rápida (não conecta, apenas troca dados)
 * Possui uma porta RTSP 7070 que envia a imagem da camera através da rota [rtsp://192.168.1.1:7070/webcam](rtsp://192.168.1.1:7070/webcam)
