@@ -23,24 +23,24 @@ Vídeo explicando melhor como foi o processo....
         |   4    | 0x80 | Right Stick Y (Throttle - Subir/Descer)       |
         |   5    | 0x80 | Right Stick X (Yaw - Girar)                   |
         |   6    | 0x00 | ???                                           |
-        |   7    | 0x00 | ???                                           |
+        |   7    | 0x00 | Xor entre os bytes 2 ao 6                     |
         |   8    | 0x99 | Aparentemente ignorado                        |
-    * Por algum motivo o drone só funciona se enviar dois bytes iguais, no caso estou enviando o YAW
+    * ~~Por algum motivo o drone só funciona se enviar dois bytes iguais, no caso estou enviando o YAW~~ Era nescessário definir o XOR no Byte 7
 
 #### O que funciona
 * Visualizar as imagens da camera inferior
 * Subir/Descer (Throttle)
 * Ir para frente (pitch)
 * Ir para os lados (roll)
+* Rotacionar (Yaw)
+* Desligar as hélices
 
 #### O que falta
 * Visualizar a imagem da camera principal
 * Alterar resolução da camera inferior
-* Rotacionar (Yaw)
 * Implementar os botões (flip, modo "sem cabeça", alternar velocidade)
 * Controle por gestos
 * Adaptar para aplicativo
-* Fazer descer com a alavanca totalmente para baixo (0%) para desligar as hélices completamente ao aterrisar (estou usando em 25% - 0x40, pois se usar menos que isso o drone desse rodando)
 * Desligar as luzes (se possivel)
 * Consultar bateria (se possivel)
 

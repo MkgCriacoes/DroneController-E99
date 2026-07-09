@@ -25,7 +25,7 @@ def f_conn_drone():
             udp_cli.send(constantes.CMD.HEARTBEAT)
             last_heartbeat = datetime.datetime.now()
         
-        cmd_ctrl[8] = sum(cmd_ctrl[2:5])//4
+        cmd_ctrl[7] = utils.xor_bytes(cmd_ctrl[2:6])
 
         udp_cli.send(cmd_ctrl)
         utils.print_thread(f"Enviado: {cmd_ctrl.hex(' ')}")
@@ -56,14 +56,14 @@ while is_running:
             throttle = 0xb5
             # 4 e 5
         elif keys[pygame.K_s]:
-            throttle = 0x40
+            throttle = 0x00
         else:
             throttle = 0x80
 
         if keys[pygame.K_a]:
-            yaw = 0xb5
+            yaw = 0xcc
         elif keys[pygame.K_d]:
-            yaw = 0x40
+            yaw = 0x20
         else:
             yaw = 0x80
         
@@ -94,5 +94,5 @@ while is_running:
         cmd_ctrl[2] = roll
         cmd_ctrl[3] = pitch
         cmd_ctrl[4] = throttle
-        cmd_ctrl[5] = (roll ^ pitch ^ throttle) + (yaw - 0x80)
+        cmd_ctrl[5] = yaw
 udp_cli.close()
